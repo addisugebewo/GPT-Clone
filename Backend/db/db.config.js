@@ -9,7 +9,9 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const caPath = path.resolve(__dirname, "../", process.env.DB_SSL_CA);
+const caFile = process.env.DB_SSL_CA || "./certs/isrgrootx1.pem";
+
+const caPath = path.resolve(__dirname, "../", caFile);
 
 const dbConfig = {
   host: process.env.DB_HOST || "localhost",
