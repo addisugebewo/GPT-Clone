@@ -13,13 +13,12 @@ export const getConversationsRows = async (limit = 5) => {
       ? 20
       : normalizedLimit;
    // to sellect fromm data base   
-  const [rows] = await db.execute(
-    `SELECT id, role, content, token_count, created_at
-     FROM conversations
-     ORDER BY id DESC
-     LIMIT ?`,
-    [safeLimit],
-  );
+const [rows] = await db.query(
+  `SELECT id, role, content, token_count, created_at
+   FROM conversations
+   ORDER BY id DESC
+   LIMIT ${safeLimit}`,
+);
 
   return rows;
 };
@@ -142,8 +141,9 @@ export async function createConversationService(question) {
       assistantAnswer: assistantResponse.text,
       totalTokens: assistantResponse.totalTokens,
     };
-  } catch (error) {
-    console.error("Chat Service Error:", error.message);
-    throw error;
-  }
+ } catch (error) {
+  console.error("Chat Service Error:", error);
+  console.error("Error cause:", error.cause);
+  throw error;
+}
 }
